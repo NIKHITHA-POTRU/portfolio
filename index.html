@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nikhitha Potru - Portfolio</title>
+  <style>
+    /* Basic Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f9f9f9; /* Light background */
+      color: #222222; /* Dark text */
+      line-height: 1.6;
+    }
+
+    /* Navigation Bar */
+    header {
+      background-color: #ffffff;
+      padding: 15px 50px;
+      box-shadow: 0 2px 10px rgba(255, 111, 97, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: background-color 0.3s, box-shadow 0.3s;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    nav h1 {
+      color: #ff6f61; /* Coral */
+      font-weight: 900;
+      font-size: 1.8em;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #333333;
+      margin-left: 25px;
+      font-weight: 600;
+      font-size: 1em;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ff6f61;
+    }
+
+    /* Hero Section */
+    #hero {
+      background: linear-gradient(135deg, #ffe9e5 0%, #e0f8f1 100%);
+      text-align: center;
+      padding: 100px 20px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(255, 111, 97, 0.3);
+      margin-bottom: 60px;
+      color: #222222;
+    }
+
+    .profile-img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #ffffff;
+      margin-bottom: 25px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    #hero h2 {
+      font-size: 2.8em;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+
+    #hero p {
+      font-size: 1.3em;
+      margin-bottom: 30px;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Buttons */
+    .btn-primary, #view-work-btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background-color: #ff6f61;
+      color: #ffffff;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.1em;
+      box-shadow: 0 4px 12px rgba(255, 111, 97, 0.4);
+      transition: background-color 0.3s, transform 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover, #view-work-btn:hover {
+      background-color: #e65b50;
+      transform: scale(1.05);
+      color: #ffffff;
+    }
+
+    /* General Section Styling */
+    .section {
+      padding: 60px 20px;
+      max-width: 800px;
+      margin: 0 auto 60px auto;
+      background-color: #ffffff;
+      border-radius: 15px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      color: #333333;
+    }
+
+    .section h2 {
+      text-align: center;
+      margin-bottom: 45px;
+      font-size: 2.4em;
+      color: #ff6f61;
+    }
+
+    /* Skills Tags */
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .skill-tag {
+      background-color: #dffaf1;
+      color: #222222;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-size: 1em;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: background-color 0.3s;
+    }
+
+    .skill-tag:hover {
+      background-color: #c5f0e1;
+    }
+
+    /* Project Cards */
+    #projects .project-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .project-card {
+      border: none;
+      padding: 25px;
+      border-radius: 15px;
+      background-color: #f4f4f4;
+      transition: box-shadow 0.3s, transform 0.3s;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+      color: #222222;
+    }
+
+    .project-card:hover {
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      transform: translateY(-8px);
+    }
+
+    .project-card h3 {
+      color: #ff6f61;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+
+    .project-card p {
+      margin-bottom: 15px;
+    }
+
+    .project-card a {
+      color: #00796b;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .project-card a:hover {
+      text-decoration: underline;
+    }
+
+    /* Contact Section */
+    #contact {
+      text-align: center;
+      color: #333333;
+    }
+
+    #contact p {
+      margin: 12px 0;
+      font-size: 1.1em;
+    }
+
+    #contact a {
+      color: #00796b;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    #contact a:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #eeeeee;
+      color: #666666;
+      font-size: 0.9em;
+      box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+      }
+
+      nav ul {
+        margin-top: 10px;
+      }
+
+      nav ul li a {
+        margin: 0 10px;
+      }
+
+      #projects .project-container {
+        grid-template-columns: 1fr;
+      }
+
+      #hero {
+        padding: 70px 20px;
+      }
+
+      #hero h2 {
+        font-size: 2em;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <h1>Nikhitha Potru</h1>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="hero">
+    <div class="hero-content">
+      <img src="photo.jpeg" alt="Profile Picture" class="profile-img" />
+      <h2>Hii, I'm Potru Nikhitha</h2>
+      <p>
+        A tech enthusiast and IT engineering student exploring the art of building intelligent
+        systems and creative software experiences.
+      </p>
+      <button id="view-work-btn">View My Work</button>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <h2>About Me</h2>
+    <p>
+      I'm a creative and detail-oriented Information Technology student at MLR Institute of Technology,
+      currently in my third year. I enjoy exploring how software can solve real-world problems and
+      I'm passionate about learning technologies like web development, data science, and AI. I aim to
+      build meaningful solutions that combine functionality with creativity.
+    </p>
+    <a href="resume.pdf" class="btn-primary" download>Download My Resume (PDF)</a>
+  </section>
+
+  <section id="skills" class="section">
+    <h2>Skills</h2>
+    <div class="skills-list">
+      <span class="skill-tag">Java</span>
+      <span class="skill-tag">Python</span>
+      <span class="skill-tag">JavaScript</span>
+      <span class="skill-tag">React</span>
+      <span class="skill-tag">Node.js</span>
+      <span class="skill-tag">HTML & CSS</span>
+      <span class="skill-tag">Git & GitHub</span>
+      <span class="skill-tag">DBMS, MySQL</span>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <h2>Projects</h2>
+    <div class="project-container">
+      <div class="project-card">
+        <h3>Personal Portfolio Website</h3>
+        <p>A responsive portfolio website built with HTML, CSS, and JavaScript showcasing my projects and skills.</p>
+        <a href="#" target="_blank" rel="noopener">View Project</a>
+      </div>
+      <div class="project-card">
+  <h3>Fitness Tracker Application</h3>
+  <p>Developed a fitness tracker web application using Python and Flask to help users monitor workouts, track calories, and set fitness goals. Integrated user authentication, daily logging, and progress visualization using charts for an interactive and motivating experience.</p>
+  <a href="#" target="_blank" rel="noopener">View Project</a>
+</div>
+
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Contact Me</h2>
+    <p>Email: <a href="mailto:potrunikhitha53@gmail.com">potrunikhitha53@gmail.com</a></p>
+    <p>LinkedIn: <a href="https://www.linkedin.com/in/nikhitha-potru-b577082b6" target="_blank">linkedin.com/in/nikhitha-potru-b577082b6</a></p>
+    <p>GitHub: <a href="https://github.com/NIKHITHA-POTRU" target="_blank">NIKHITHA-POTRU</a></p>
+    <p>Phone: 6303955485</p>
+  </section>
+
+  <footer>
+    &copy; 2025 Potru Nikhitha. All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById('view-work-btn').addEventListener('click', function () {
+      document.getElementById('projects').scrollIntoView({
+        behavior: 'smooth',
+      });
+    });
+
+    window.addEventListener('scroll', function () {
+      const header = document.querySelector('header');
+      if (window.scrollY > 50) {
+        header.style.backgroundColor = '#ffffff';
+        header.style.boxShadow = '0 4px 12px rgba(255, 111, 97, 0.5)';
+      } else {
+        header.style.backgroundColor = '#ffffff';
+        header.style.boxShadow = '0 2px 10px rgba(255, 111, 97, 0.3)';
+      }
+    });
+  </script>
+</body>
+</html>
